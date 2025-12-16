@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Resume Analyzer</h1>
+            <p>Upload your resume and get AI-powered insights</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box">
+                    <h2>Upload Your Resume</h2>
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="resumeFile">Select PDF Resume:</label>
+                            <input type="file" id="resumeFile" name="file" accept=".pdf" required>
+                            <small>Max file size: 16MB</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobRole">Job Role (Optional):</label>
+                            <input type="text" id="jobRole" name="job_role" placeholder="e.g., Python Developer Intern" value="Python Developer Intern">
+                        </div>
+
+                        <button type="submit" class="btn-primary">Analyze Resume</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your resume with AI...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>📊 Analysis Results</h2>
+                    <p id="jobRoleDisplay"></p>
+                </div>
+
+                <!-- Resume Summary -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>📝 Resume Summary</h3>
+                    </div>
+                    <div class="card-content" id="summaryContent"></div>
+                </div>
+
+                <!-- Skills Extraction -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>💼 Extracted Skills</h3>
+                    </div>
+                    <div class="card-content" id="skillsContent"></div>
+                </div>
+
+                <!-- Job Match -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>🎯 Job Role Match Analysis</h3>
+                    </div>
+                    <div class="card-content" id="jobMatchContent"></div>
+                </div>
+
+                <!-- Skill Gaps -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>📚 Skill Gap Analysis</h3>
+                    </div>
+                    <div class="card-content" id="skillGapsContent"></div>
+                </div>
+
+                <!-- ATS Score -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>🔍 ATS Score & Optimization</h3>
+                    </div>
+                    <div class="card-content" id="atsScoreContent"></div>
+                </div>
+
+                <button class="btn-secondary" onclick="resetForm()">Analyze Another Resume</button>
+            </section>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="error-box">
+                    <h3>❌ Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="btn-secondary" onclick="resetForm()">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>AI Resume Analyzer | Powered by Gemini API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
